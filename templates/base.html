@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>{% block title %} Base {% endblock %}</title>
+        <!-- Pico CSS -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+
+        <!-- 사용자 CSS -->
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"> 
+    
+    </head>
+    <body>
+        <main class="container">
+            {% block header %} {% include "header.html" %} {% endblock %}
+            {% block content %} Base 페이지 입니다. {% endblock %}
+        </main>
+    </body>
+</html>
+
+
+    

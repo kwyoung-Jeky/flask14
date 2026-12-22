@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Users</title>
+    </head>
+    
+    <body>
+        <table>
+            <tr>
+                <th>user_id</th>
+                <th>password</th>
+            </tr>
+        
+
+        {% for user in users %}
+            <tr><td>{{user.user_id|upper}}</td> 
+             
+            <td>{{user.password|upper}}</td></tr>
+            
+        {% else %}
+            사용자가 없습니다    
+        {% endfor %}
+        </table>
+    </body>
+</html>
