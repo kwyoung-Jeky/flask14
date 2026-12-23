@@ -92,8 +92,7 @@ def predict() :
         mother = request.form.get("mother")
         gender = request.form.get("gender")        
         response = requests.post("http://127.0.0.1:5001/predict", json = {"father" : father, "mother": mother, "gender":gender})
-        return jsonify({"predicted_height": response.json()["predicted_height"]})
-    
+        return jsonify({"predicted_height": response.json()["predicted_height"]})    
     
     return render_template("predict_height.html")
 
