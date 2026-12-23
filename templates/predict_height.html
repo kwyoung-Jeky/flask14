@@ -3,7 +3,7 @@
    
 {% block content %}
 <article>
-    <form method="post" action="/predict">
+    <form method="post" action="/predict" id="predictForm">
 
         <label for="father">아빠 키: </label>
         <input type="number" name="father" placeholder="Enter father's Height" required>
@@ -11,6 +11,8 @@
         <label for="mother">엄마 키:</label>
         <input type="number" name="mother" placeholder="Enter mother's Height" required>
         
+        <div class="prediction-row">
+        <div>
         <fildset>
             <legend>성별 (Gender): </legend>
             <label for="male">
@@ -22,9 +24,17 @@
                 Female (여)
             </label>
         </fildset>
+        </div>
+            <div class="prediction-result">
+                <label for="result">예상 키</label>
+                <input type="text" id="result" readonly>
+            </div>
+        </div>
         <button type="submit">예측하기</button>
 
     </form>
 </article>
 {% endblock %}      
-
+{% block script %}
+<script src="{{ url_for('static', filename='js/common.js')}}"></script>
+{% endblock %}

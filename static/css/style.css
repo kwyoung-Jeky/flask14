@@ -19,3 +19,25 @@ h2 {
 button {
     width: 100%;
 }
+
+.prediction-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.prediction-result {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 50%;
+}
+
+.prediction-result label {
+    white-space: nowrap;
+    margin: 0;
+}
+
+.prediction-result input {
+    margin: 0;
+}
