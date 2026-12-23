@@ -5,6 +5,8 @@ from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 from models import User
 
+import requests
+
 
 engine = create_engine("mysql+pymysql://ktech:ktech!%40#$@127.0.0.1/iot14")
 
@@ -81,25 +83,25 @@ def login() :
 def logout() :
     session.clear()
     return redirect("/login")
-
     
 @app.route("/predict", methods=["GET", "POST"]) 
 def predict() :
+   
     if request.method == "POST" :
         father = request.form.get("father")
         mother = request.form.get("mother")
-        gender = request.form.get("gender")
-        return jsonify({"father" : father, "mother":mother, "gender":gender})
+        gender = request.form.get("gender")        
+        response = requests.post("http://127.0.0.1:5001/predict", json = {"father" : father, "mother": mother, "gender":gender})
+        return jsonify({"predicted_height": response.json()["predicted_height"]})
+    
     
     return render_template("predict_height.html")
 
-url = "http://127.0.0.1:5001/predict"
-response = requests.post(url,params={"father":180, "mother":165, "gender":"male"})
 
-print("실제 요청 url :",response.url)
-print("상태 코드 : ", response.status_code)
-print("응답 길이 : ", len(response.text))
-print("HTML 본문 : ", response.text[:])
+#print("실제 요청 url :",response.url)
+#print("상태 코드 : ", response.status_code)
+#print("응답 길이 : ", len(response.text))
+#print("HTML 본문 : ", response.text[:])
 
 '''  
 @app.route("/users")
